@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Attendance System</title>
+  <style>
+    body{
+      font-family: Arial; 
+      text-align: center; 
+      margin: 40px;
+      background-color: lightpink;
+      color: darkred;
+    }
+    table{
+      margin: auto; 
+      border-collapse: collapse; 
+      width: 60%;
+    }
+    th, td{
+      border: 5px solid black; 
+      padding: 10px;
+    }
+    th{
+      background-color: gray;
+    }
+    button{
+      margin-top: 30px;
+      padding: 10px 20px;
+      color: darkred;
+      background-color: lightgray;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Attendance System</h2>
+  <table>
+    <tr>
+      <th>Student Name</th>
+      <th>Present</th>
+      <th>Absent</th>
+    </tr>
+    <tr>
+      <td>Farah</td>
+      <td><input type="radio" name="Farah" value="Present"></td>
+      <td><input type="radio" name="Farah" value="Absent"></td>
+    </tr>
+    <tr>
+      <td>Zina</td>
+      <td><input type="radio" name="Zina" value="Present"></td>
+      <td><input type="radio" name="Zina" value="Absent"></td>
+    </tr>
+    <tr>
+      <td>Nour</td>
+      <td><input type="radio" name="Nour" value="Present"></td>
+      <td><input type="radio" name="Nour" value="Absent"></td>
+    </tr>
+    <tr>
+      <td>Ahmed</td>
+      <td><input type="radio" name="Ahmed" value="Present"></td>
+      <td><input type="radio" name="Ahmed" value="Absent"></td>
+    </tr>
+  </table>
+  <button onclick="generateReport()">Show Report</button>
+  <h3 id="report"></h3>
+  <script>
+    function generateReport() {
+      let students = ["Farah", "Zina", "Nour", "Ahmed"];
+      let present = 0, absent = 0;
+      let details = "";
+      students.forEach(name => {
+        let choice = document.querySelector(`input[name="${name}"]:checked`);
+        if(choice){
+          if(choice.value === "Present"){
+            present++;
+            details += `${name}: Present<br>`;
+          } else {
+            absent++;
+            details += `${name}: Absent<br>`;
+          }
+        }
+      });
+      document.getElementById("report").innerHTML = 
+        details + `<br>Total Present: ${present} , Total Absent: ${absent}`;
+    }
+  </script>
+</body>
+</html>
